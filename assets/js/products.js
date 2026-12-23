@@ -15,7 +15,7 @@ const PRODUCTS = [
  ['p10','Satin Bonnet','Sample Brand C','essentials',12,0,'New Arrival',true,[]]
 ].map(([id,name,brand,category,price,originalPrice,badge,inStock,variants],order)=>({
  id,name,brand,category,price,originalPrice,badge,inStock,variants,order,
- images:[`assets/images/${category}-0.svg`,`assets/images/${category}-1.svg`],
+ images:[`assets/images/${category}-0.jpg`,`assets/images/${category}-1.jpg`],
  // Override any of these per product with real details.
  description:'Sample description. Add what this product is and who it suits.',
  benefits:'Add the main benefits.', specifications:'Add ingredients, materials or sizes.',

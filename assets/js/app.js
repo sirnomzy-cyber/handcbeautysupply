@@ -27,7 +27,7 @@ document.addEventListener('cart',renderCart);addEventListener('storage',renderCa
 fill('#best',PRODUCTS.filter(p=>p.badge==='Best Seller').slice(0,4));
 fill('#new',PRODUCTS.filter(p=>p.badge==='New Arrival').slice(0,4));
 if($('#featured')){
- $('#featured').innerHTML=['skincare','makeup','wigs','fragrance'].map(k=>`<a class="card" href="shop.html?category=${k}"><img src="assets/images/${k}-0.svg" alt="" loading="lazy" width="500" height="625"><h3>${CATEGORIES[k]}</h3></a>`).join('');
+ $('#featured').innerHTML=['skincare','makeup','wigs','fragrance'].map(k=>`<a class="card" href="shop.html?category=${k}"><img src="assets/images/${k}-0.jpg" alt="" loading="lazy" width="500" height="625"><h3>${CATEGORIES[k]}</h3></a>`).join('');
  $('#cats').innerHTML=Object.entries(CATEGORIES).map(([k,v])=>`<a href="shop.html?category=${k}">${v}</a>`).join('');
  $('#brands').innerHTML=[...new Set(PRODUCTS.map(p=>p.brand))].map(b=>`<a href="shop.html?brand=${encodeURIComponent(b)}">${b}</a>`).join('');
 }
