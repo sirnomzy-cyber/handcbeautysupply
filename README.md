@@ -19,3 +19,6 @@ Static site. No build step.
 
 ## Needs an external service
 Payments/checkout, contact form delivery, newsletter sign-up, customer accounts, inventory. Cart and wishlist are saved only in the visitor's browser. Fonts load from Google Fonts.
+
+## Store page
+Set `STORE_ADDRESS` at the end of `assets/js/app.js` to show the map and directions. Edit the bracketed address, hours and visit details in `store.html`.

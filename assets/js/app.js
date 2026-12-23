@@ -49,3 +49,7 @@ function openDrawer(){
  if(!drawer.open)drawer.showModal();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-add],#add'))setTimeout(openDrawer);if(e.target.closest('[data-close]')||e.target===drawer)drawer.close()});
+
+// Visit Our Store: add your address here to show the map and directions
+const STORE_ADDRESS='';
+if(STORE_ADDRESS&&$('#map')){const q=encodeURIComponent(STORE_ADDRESS);$('#map').innerHTML=`<iframe title="Store map" loading="lazy" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>`;$('#directions').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`}
