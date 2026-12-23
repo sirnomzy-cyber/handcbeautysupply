@@ -39,7 +39,7 @@ document.addEventListener('error',e=>fallback(e.target),true);
 [...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy').forEach(fallback);
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
- document.querySelectorAll('main section h2,.tile,.split>*,.social,.join,.cols>div,.waygrid article,.steps li,.editorial article,.gallery figure,.values>div,.manifesto,.info').forEach((el,n)=>{el.classList.add('rv');el.style.transitionDelay=(n%3)*.12+'s';io.observe(el)});
+ document.querySelectorAll('main section:not(.faqs) h2,.tile,.split>*,.social,.join,.cols>div,.waygrid article,.steps li,.editorial article,.gallery figure,.values>div,.manifesto,.info').forEach((el,n)=>{el.classList.add('rv');el.style.transitionDelay=(n%3)*.12+'s';io.observe(el)});
 }
 addEventListener('scroll',()=>$('header').classList.toggle('up',scrollY>40),{passive:true});
 const drawer=$('#drawer');
@@ -53,3 +53,12 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-add],#add'))set
 // Visit Our Store: add your address here to show the map and directions
 const STORE_ADDRESS='';
 if(STORE_ADDRESS&&$('#map')){const q=encodeURIComponent(STORE_ADDRESS);$('#map').innerHTML=`<iframe title="Store map" loading="lazy" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>`;$('#directions').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`}
+
+// FAQ search and category filter
+if($('#faqsearch')){let cat='All';
+ const run=()=>{const q=$('#faqsearch').value.trim().toLowerCase();let total=0;
+  document.querySelectorAll('.faqgroup').forEach(g=>{let n=0;g.querySelectorAll('details').forEach(d=>{const ok=(cat==='All'||g.dataset.group===cat)&&d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(ok)n++});g.hidden=!n;total+=n});
+  $('#faqnone').hidden=total>0};
+ $('#faqsearch').addEventListener('input',run);
+ document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
+}
