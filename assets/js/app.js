@@ -32,3 +32,20 @@ if($('#featured')){
  $('#brands').innerHTML=[...new Set(PRODUCTS.map(p=>p.brand))].map(b=>`<a href="shop.html?brand=${encodeURIComponent(b)}">${b}</a>`).join('');
 }
 renderCart();renderWish();
+
+// motion, image fallback and slide-out cart
+const fallback=i=>{if(i.tagName==='IMG'&&!i.dataset.f){i.dataset.f=1;i.src='assets/images/essentials-0.jpg'}};
+document.addEventListener('error',e=>fallback(e.target),true);
+[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy').forEach(fallback);
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('main section h2,.tile,.split>*,.social,.join,.cols>div').forEach((el,n)=>{el.classList.add('rv');el.style.transitionDelay=(n%3)*.12+'s';io.observe(el)});
+}
+addEventListener('scroll',()=>$('header').classList.toggle('up',scrollY>40),{passive:true});
+const drawer=$('#drawer');
+function openDrawer(){
+ if($('#cart')||!drawer.showModal)return;const a=Cart.items();
+ drawer.innerHTML='<button class="link" data-close>Close</button><h2>Your cart</h2>'+a.map(i=>{const p=PRODUCTS.find(p=>p.id===i.id);return `<div class="line-item"><img src="${p.images[0]}" alt="" width="80" height="100"><div>${p.name}<div>${i.qty} × ${money(p.price)}</div></div></div>`}).join('')+`<h3>Subtotal: ${money(Cart.subtotal())}</h3><a class="btn" href="cart.html">View cart</a>`;
+ if(!drawer.open)drawer.showModal();
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-add],#add'))setTimeout(openDrawer);if(e.target.closest('[data-close]')||e.target===drawer)drawer.close()});
