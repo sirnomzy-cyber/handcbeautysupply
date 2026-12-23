@@ -19,6 +19,6 @@ const PRODUCTS = [
  images:PHOTOS[category].map(i=>`https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1100`),
  // Override any of these per product with real details.
  description:'Sample description. Add what this product is and who it suits.',
- benefits:'Add the main benefits.', specifications:'Add ingredients, materials or sizes.',
- usage:'Add usage and care instructions.', rating:null // add only genuine ratings
+ benefits:'', specifications:'',
+ usage:'', rating:null // add only genuine ratings
 }));
