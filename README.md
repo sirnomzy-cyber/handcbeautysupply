@@ -22,3 +22,6 @@ Payments/checkout, contact form delivery, newsletter sign-up, customer accounts,
 
 ## Store page
 Set `STORE_ADDRESS` at the end of `assets/js/app.js` to show the map and directions. Edit the bracketed address, hours and visit details in `store.html`.
+
+## Clean URLs
+`vercel.json` sets `cleanUrls`, so pages load at `/shop`, `/about` and so on. Links no longer end in .html, so double-clicking a file will not navigate between pages. Preview on Vercel (`vercel dev` also works).
