@@ -39,7 +39,7 @@ document.addEventListener('error',e=>fallback(e.target),true);
 [...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy').forEach(fallback);
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
- document.querySelectorAll('main section h2,.tile,.split>*,.social,.join,.cols>div').forEach((el,n)=>{el.classList.add('rv');el.style.transitionDelay=(n%3)*.12+'s';io.observe(el)});
+ document.querySelectorAll('main section h2,.tile,.split>*,.social,.join,.cols>div,.waygrid article,.steps li').forEach((el,n)=>{el.classList.add('rv');el.style.transitionDelay=(n%3)*.12+'s';io.observe(el)});
 }
 addEventListener('scroll',()=>$('header').classList.toggle('up',scrollY>40),{passive:true});
 const drawer=$('#drawer');
